@@ -37,7 +37,7 @@ const CV = () => {
             
               <div className="flex items-center">
                   <Mail size={16} className="mr-2" />
-                  <span>a.pinguin@rt-iut.re.com</span>
+                  <span>a.pinguin@rt-iut.re</span>
                 </div>
                 <div className="flex items-center">
                   <MapPin size={16} className="mr-2" />
