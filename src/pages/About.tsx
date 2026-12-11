@@ -1,6 +1,7 @@
 
 import { GraduationCap, Target, Heart, Award } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import portrait from '@/assets/alexandre-portrait.jpg';
 
 const About = () => {
   const { t } = useLanguage();
@@ -13,6 +14,17 @@ const About = () => {
             {t('about.title')}
           </h1>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-12 grid md:grid-cols-5 animate-fade-in">
+          <img
+            src={portrait}
+            alt="Alexandre Pinguin"
+            className="w-full h-80 md:h-full object-cover object-top md:col-span-2"
+          />
+          <div className="p-8 md:col-span-3 flex flex-col justify-center">
+            <p className="text-lg text-gray-700 leading-relaxed">{t('about.subtitle')}</p>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">

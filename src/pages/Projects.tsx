@@ -1,4 +1,5 @@
-import { ExternalLink, ChevronDown } from 'lucide-react';
+import { ExternalLink, ChevronDown, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -223,26 +224,14 @@ const Projects = () => {
         </div>
 
         <div className="mt-16 bg-gradient-to-r from-primary to-secondary text-white p-8 rounded-xl shadow-lg text-center animate-fade-in">
-          <h2 className="text-2xl font-bold mb-4">{t('projects.skills.title')}</h2>
-          <p className="text-blue-100 mb-6 max-w-3xl mx-auto">{t('projects.skills.desc')}</p>
-          <div className="grid md:grid-cols-4 gap-4">
-            <div className="bg-white bg-opacity-20 p-4 rounded-lg">
-              <h3 className="font-semibold mb-2">{t('projects.skills.network')}</h3>
-              <p className="text-sm text-blue-100">{t('projects.skills.network.desc')}</p>
-            </div>
-            <div className="bg-white bg-opacity-20 p-4 rounded-lg">
-              <h3 className="font-semibold mb-2">{t('projects.skills.security')}</h3>
-              <p className="text-sm text-blue-100">{t('projects.skills.security.desc')}</p>
-            </div>
-            <div className="bg-white bg-opacity-20 p-4 rounded-lg">
-              <h3 className="font-semibold mb-2">{t('projects.skills.monitoring')}</h3>
-              <p className="text-sm text-blue-100">{t('projects.skills.monitoring.desc')}</p>
-            </div>
-            <div className="bg-white bg-opacity-20 p-4 rounded-lg">
-              <h3 className="font-semibold mb-2">{t('projects.skills.telecom')}</h3>
-              <p className="text-sm text-blue-100">{t('projects.skills.telecom.desc')}</p>
-            </div>
-          </div>
+          <h2 className="text-2xl font-bold mb-4">{t('projects.finder.title')}</h2>
+          <p className="text-blue-100 mb-6 max-w-3xl mx-auto">{t('projects.finder.desc')}</p>
+          <Link
+            to="/competences"
+            className="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold inline-flex items-center"
+          >
+            {t('projects.finder.button')} <ArrowRight className="ml-2" size={18} />
+          </Link>
         </div>
       </div>
 
