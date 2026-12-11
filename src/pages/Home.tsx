@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import heroBg from '@/assets/hero-bg.jpeg';
 import NetworkDiagram from '@/components/NetworkDiagram';
+import avatar from '@/assets/alexandre-avatar.jpg';
 
 const Home = () => {
   const { t } = useLanguage();
@@ -21,6 +22,13 @@ const Home = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Texte (à gauche sur grand écran) */}
             <div className="animate-fade-in text-center lg:text-left">
+              <img
+                src={avatar}
+                alt="Alexandre Pinguin"
+                width={160}
+                height={160}
+                className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-white shadow-2xl mb-6 mx-auto lg:mx-0"
+              />
               <h1 className="text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-bold mb-6">
                 {t('home.hero.title')}
               </h1>
