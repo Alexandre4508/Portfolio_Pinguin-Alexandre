@@ -17,8 +17,8 @@ export const DOMAINS: { id: DomainId; label: Txt; color: string; soft: string }[
 ];
 
 export type SkillId =
-  | 'vlan' | 'firewall' | 'services' | 'multisite' | 'telecom'
-  | 'windows' | 'linux' | 'virtu' | 'servers' | 'rmm'
+  | 'vlan' | 'firewall' | 'services' | 'multisite' | 'telecom' | 'cablage'
+  | 'windows' | 'linux' | 'virtu' | 'servers' | 'rmm' | 'backup'
   | 'edr' | 'mfa' | 'crypto' | 'audit' | 'policy'
   | 'monitoring' | 'alerting' | 'iot'
   | 'scripting' | 'web'
@@ -29,6 +29,7 @@ export const SKILLS: { id: SkillId; domain: DomainId; label: Txt }[] = [
   { id: 'firewall', domain: 'reseau', label: { fr: 'Pare-feu pfSense', en: 'pfSense firewall' } },
   { id: 'services', domain: 'reseau', label: { fr: 'Services réseau (DHCP, DNS, SSH…)', en: 'Network services (DHCP, DNS, SSH…)' } },
   { id: 'multisite', domain: 'reseau', label: { fr: 'Relier plusieurs sites', en: 'Multi-site interconnection' } },
+  { id: 'cablage', domain: 'reseau', label: { fr: 'Câblage et interventions sur site', en: 'Cabling and on-site work' } },
   { id: 'telecom', domain: 'reseau', label: { fr: 'Mesures télécom', en: 'Telecom measurements' } },
 
   { id: 'windows', domain: 'systeme', label: { fr: 'Windows / Hyper-V', en: 'Windows / Hyper-V' } },
@@ -36,6 +37,7 @@ export const SKILLS: { id: SkillId; domain: DomainId; label: Txt }[] = [
   { id: 'virtu', domain: 'systeme', label: { fr: 'Virtualisation', en: 'Virtualization' } },
   { id: 'servers', domain: 'systeme', label: { fr: 'Serveurs applicatifs (Samba, Moodle)', en: 'Application servers (Samba, Moodle)' } },
   { id: 'rmm', domain: 'systeme', label: { fr: 'Gestion de parc (RMM)', en: 'Fleet management (RMM)' } },
+  { id: 'backup', domain: 'systeme', label: { fr: 'Sauvegardes', en: 'Backups' } },
 
   { id: 'edr', domain: 'securite', label: { fr: 'Antivirus / EDR (ESET)', en: 'Antivirus / EDR (ESET)' } },
   { id: 'mfa', domain: 'securite', label: { fr: 'Sécuriser les accès (MFA)', en: 'Access security (MFA)' } },
@@ -47,7 +49,7 @@ export const SKILLS: { id: SkillId; domain: DomainId; label: Txt }[] = [
   { id: 'alerting', domain: 'supervision', label: { fr: 'Alertes automatiques', en: 'Automated alerts' } },
   { id: 'iot', domain: 'supervision', label: { fr: 'Capteurs connectés', en: 'Connected sensors' } },
 
-  { id: 'scripting', domain: 'dev', label: { fr: 'Scripts d’automatisation', en: 'Automation scripts' } },
+  { id: 'scripting', domain: 'dev', label: { fr: 'Scripts PowerShell / automatisation', en: 'PowerShell / automation scripts' } },
   { id: 'web', domain: 'dev', label: { fr: 'Développement web', en: 'Web development' } },
 
   { id: 'doc', domain: 'humain', label: { fr: 'Rédiger une doc / un rapport', en: 'Writing docs and reports' } },
@@ -61,7 +63,7 @@ export const NEEDS: { id: string; label: Txt; skills: SkillId[] }[] = [
   {
     id: 'maintenir',
     label: { fr: 'Maintenir et faire évoluer un SI', en: 'Maintain and scale an IT system' },
-    skills: ['windows', 'linux', 'virtu', 'servers', 'services', 'rmm', 'scripting', 'monitoring'],
+    skills: ['windows', 'linux', 'virtu', 'servers', 'services', 'rmm', 'scripting', 'monitoring', 'backup'],
   },
   {
     id: 'securiser',
@@ -71,7 +73,7 @@ export const NEEDS: { id: string; label: Txt; skills: SkillId[] }[] = [
   {
     id: 'reseau',
     label: { fr: 'Monter ou refaire un réseau', en: 'Build or rebuild a network' },
-    skills: ['vlan', 'firewall', 'services', 'multisite'],
+    skills: ['vlan', 'firewall', 'services', 'multisite', 'cablage'],
   },
   {
     id: 'superviser',
@@ -81,14 +83,14 @@ export const NEEDS: { id: string; label: Txt; skills: SkillId[] }[] = [
   {
     id: 'support',
     label: { fr: 'Support et lien avec les utilisateurs', en: 'Support and user relations' },
-    skills: ['rmm', 'explain', 'doc', 'oral'],
+    skills: ['rmm', 'cablage', 'explain', 'doc', 'oral'],
   },
 ];
 
 export type Context = 'stage' | 'projet' | 'perso';
 
 export const PROJECTS: Record<string, { name: Txt; context: Context }> = {
-  mri: { name: { fr: 'Stage chez MRI RUN (2 mois)', en: 'Internship at MRI RUN (2 months)' }, context: 'stage' },
+  mri: { name: { fr: 'Stage chez MRI RUN (8 semaines)', en: 'Internship at MRI RUN (8 weeks)' }, context: 'stage' },
   reseau: { name: { fr: 'Réseau d’une agence immobilière', en: 'Network for a real-estate agency' }, context: 'projet' },
   integratif: { name: { fr: 'Projet intégratif multi-sites', en: 'Multi-site integration project' }, context: 'projet' },
   anssi: { name: { fr: 'Réseau sécurisé multi-sites', en: 'Secure multi-site network' }, context: 'projet' },
@@ -113,83 +115,148 @@ export interface Task {
 }
 
 export const TASKS: Task[] = [
-  // ---- Stage MRI RUN ----
+  // ---- Stage MRI RUN (source : rapport de stage, 20/04 au 13/06/2026) ----
   {
-    id: 'mri-eset',
+    id: 'mri-terrain',
     project: 'mri',
-    skills: ['edr', 'rmm', 'windows'],
+    skills: ['cablage', 'services'],
     text: {
-      fr: 'J’ai déployé ESET Protect sur les postes et je les gérais ensuite depuis la console centrale.',
-      en: 'I rolled out ESET Protect on workstations and then managed them from the central console.',
+      fr: 'Dès la deuxième semaine j’étais chez les clients : tirage de câbles dans un faux plafond et pose d’une baie réseau pour un café à Saint-Gilles, puis bascule complète d’une agence immobilière de l’ADSL vers la fibre, avec deux bornes Wi-Fi et les imprimantes à reconfigurer.',
+      en: 'From week two I was on client sites: pulling cable through a false ceiling and installing a network rack for a café in Saint-Gilles, then switching a real-estate agency from ADSL to fiber, with two Wi-Fi access points and the printers to reconfigure.',
     },
     proof: {
-      fr: 'Je connais un antivirus d’entreprise de l’installation jusqu’au suivi au quotidien.',
-      en: 'I know an enterprise antivirus from install to day-to-day follow-up.',
+      fr: 'Je ne reste pas derrière un écran. Le jour de la bascule, la panne venait d’un câble débranché : il fallait aller le chercher.',
+      en: 'I don’t just stay behind a screen. On switchover day, the fault was an unplugged cable: someone had to go find it.',
     },
   },
   {
-    id: 'mri-edr',
+    id: 'mri-agent',
     project: 'mri',
-    skills: ['edr', 'monitoring'],
+    skills: ['rmm', 'windows', 'doc'],
     text: {
-      fr: 'Je suivais les alertes remontées par ESET Inspect (l’EDR) et je regardais ce qui s’était passé sur le poste.',
-      en: 'I followed the alerts raised by ESET Inspect (the EDR) and checked what had happened on the machine.',
+      fr: 'J’ai installé l’agent SuperOps sur les postes de deux clients, 8 chez le premier et plus de 20 chez le second. À chaque fois, les mêmes blocages : antivirus qui bloque l’installation, noms de postes hors norme, TPM désactivé dans le BIOS. J’en ai fait une liste de vérifications à passer avant chaque déploiement.',
+      en: 'I installed the SuperOps agent on two clients’ machines, 8 at the first and over 20 at the second. Each time the same blockers: antivirus stopping the install, non-standard computer names, TPM disabled in the BIOS. I turned them into a checklist to run before every deployment.',
     },
     proof: {
-      fr: 'Je sais lire une alerte de sécurité et ne pas paniquer devant.',
-      en: 'I can read a security alert calmly and work out what it means.',
+      fr: 'Quand un problème revient deux fois, j’écris la procédure pour qu’il ne revienne pas une troisième.',
+      en: 'When a problem comes back twice, I write the procedure so it doesn’t come back a third time.',
+    },
+  },
+  {
+    id: 'mri-rename',
+    project: 'mri',
+    skills: ['scripting', 'rmm'],
+    text: {
+      fr: 'J’ai écrit un script PowerShell pour renommer les postes à distance. Ma première version devinait le nom à partir de l’utilisateur connecté, mais elle plantait quand personne n’était connecté. Je l’ai refaite plus simple : elle applique le nom saisi dans SuperOps et marche même sur l’écran de verrouillage.',
+      en: 'I wrote a PowerShell script to rename computers remotely. My first version guessed the name from the logged-in user, but failed when nobody was logged in. I rewrote it simpler: it applies the name entered in SuperOps and works even on the lock screen.',
+    },
+    proof: {
+      fr: 'Je n’hésite pas à jeter une version qui marche à moitié pour en faire une fiable.',
+      en: 'I’ll throw away a half-working version to build a reliable one.',
+    },
+  },
+  {
+    id: 'mri-rdp',
+    project: 'mri',
+    skills: ['scripting', 'windows'],
+    text: {
+      fr: 'J’ai écrit un script qui crée les raccourcis Bureau à distance sur chaque poste et retrouve tout seul l’identifiant de domaine de l’utilisateur à partir du nom de la machine (PC-hugo-toto devient IDEA\\hugo.toto).',
+      en: 'I wrote a script that creates Remote Desktop shortcuts on each computer and works out the user’s domain login from the machine name (PC-hugo-toto becomes IDEA\\hugo.toto).',
+    },
+    proof: {
+      fr: 'J’automatise les petites tâches qui font perdre du temps à tout le monde.',
+      en: 'I automate the small tasks that waste everyone’s time.',
+    },
+  },
+  {
+    id: 'mri-vpn',
+    project: 'mri',
+    skills: ['scripting', 'windows', 'explain'],
+    text: {
+      fr: 'Le script le plus dur du stage : mettre à jour le profil OpenVPN sur tout le parc. SuperOps lance les scripts en compte Système, qui n’a pas le droit d’afficher une fenêtre à l’utilisateur. Avec mon tuteur, on est passés par une API Windows (WTSSendMessage) : l’utilisateur reçoit un message, a 90 minutes pour enregistrer son travail, puis la mise à jour se fait seule et un second message confirme que c’est fini.',
+      en: 'The hardest script of the internship: updating the OpenVPN profile across the fleet. SuperOps runs scripts as System, which isn’t allowed to show a window to the user. With my tutor we used a Windows API (WTSSendMessage): the user gets a message, has 90 minutes to save their work, then the update runs on its own and a second message confirms it’s done.',
+    },
+    proof: {
+      fr: 'Je creuse jusqu’à trouver la solution, et je pense à l’utilisateur qui est devant l’écran.',
+      en: 'I dig until I find the fix, and I keep the person in front of the screen in mind.',
+    },
+  },
+  {
+    id: 'mri-politiques',
+    project: 'mri',
+    skills: ['rmm', 'policy'],
+    text: {
+      fr: 'J’ai aussi fait une erreur. En modifiant une politique SuperOps « mère », le changement est parti sur les postes de tous les clients : des postes renommés pour rien et des raccourcis en double. On a tout remis en ordre la semaine suivante, puis réorganisé les politiques en groupes indépendants pour que ça ne se reproduise pas.',
+      en: 'I also made a mistake. Editing a “parent” SuperOps policy pushed the change to every client’s machines: computers renamed for nothing and duplicate shortcuts. We fixed it all the following week, then reorganized policies into independent groups so it couldn’t happen again.',
+    },
+    proof: {
+      fr: 'J’ai appris à tester dans un coin isolé avant de toucher à la production. Et je sais reconnaître une erreur au lieu de la cacher.',
+      en: 'I learned to test in isolation before touching production. And I own my mistakes instead of hiding them.',
+    },
+  },
+  {
+    id: 'mri-alertes',
+    project: 'mri',
+    skills: ['monitoring', 'alerting'],
+    text: {
+      fr: 'Les tickets créés automatiquement par SuperOps (par exemple disque à moins de 15 %) n’affichaient pas le nom de la machine. J’ai trouvé pourquoi : les variables étaient tapées à la main au lieu d’être insérées depuis l’éditeur. Je les ai toutes remplacées.',
+      en: 'Tickets auto-created by SuperOps (for example disk under 15%) didn’t show the machine name. I found out why: the variables had been typed by hand instead of inserted from the editor. I replaced them all.',
+    },
+    proof: {
+      fr: 'Une alerte qui ne dit pas d’où elle vient ne sert à rien. Je cherche la cause, pas un contournement.',
+      en: 'An alert that doesn’t say where it comes from is useless. I look for the cause, not a workaround.',
+    },
+  },
+  {
+    id: 'mri-backup',
+    project: 'mri',
+    skills: ['backup', 'monitoring'],
+    text: {
+      fr: 'Presque chaque matin, je vérifiais que les sauvegardes Acronis de tous les clients s’étaient bien passées pendant la nuit.',
+      en: 'Almost every morning I checked that all clients’ Acronis backups had run correctly overnight.',
+    },
+    proof: {
+      fr: 'Je sais que les tâches répétitives et peu visibles sont souvent celles qui sauvent une entreprise.',
+      en: 'I know the repetitive, invisible tasks are often the ones that save a business.',
+    },
+  },
+  {
+    id: 'mri-eset',
+    project: 'mri',
+    skills: ['edr', 'scripting', 'rmm'],
+    text: {
+      fr: 'Pour réinstaller ESET proprement chez un client, j’ai écrit un script qui liste les antivirus présents sur chaque poste, un autre qui les désinstalle sans déranger l’utilisateur, puis j’ai déployé le nouvel installateur ESET (agent + Endpoint Security) depuis SuperOps.',
+      en: 'To reinstall ESET cleanly at a client, I wrote a script listing the antivirus products on each machine, another removing them silently, then deployed the new ESET installer (agent + Endpoint Security) through SuperOps.',
+    },
+    proof: {
+      fr: 'Je connais un antivirus d’entreprise de l’audit jusqu’au déploiement.',
+      en: 'I know an enterprise antivirus from audit to rollout.',
     },
   },
   {
     id: 'mri-mfa',
     project: 'mri',
-    skills: ['mfa', 'doc', 'explain'],
+    skills: ['mfa', 'virtu', 'doc'],
     text: {
-      fr: 'J’ai écrit la procédure de mise en place du MFA avec ESET Secure Authentication, puis je l’ai déployée.',
-      en: 'I wrote the procedure for setting up MFA with ESET Secure Authentication, then deployed it.',
+      fr: 'On m’a confié un projet pilote : protéger l’ouverture de session Windows par double authentification avec ESET Secure Authentication. Je l’ai d’abord testé sur un poste, puis monté proprement sur deux machines virtuelles Hyper-V (un serveur, un client). Au final, une notification arrive sur le téléphone et la session ne s’ouvre qu’après validation. J’ai écrit la procédure complète et proposé comment le déployer sur tout un domaine (Active Directory + GPO).',
+      en: 'I was given a pilot project: protecting Windows logon with two-factor authentication using ESET Secure Authentication. I tested it on one PC first, then rebuilt it cleanly on two Hyper-V virtual machines (server and client). In the end, a push notification hits the phone and the session only opens once approved. I wrote the full procedure and proposed how to roll it out to a whole domain (Active Directory + GPO).',
     },
     proof: {
-      fr: 'Je peux mettre en place une double authentification et laisser derrière moi une doc qu’un collègue peut suivre.',
-      en: 'I can set up two-factor auth and leave behind a doc a colleague can follow.',
+      fr: 'On peut me confier un projet de A à Z, du test jusqu’à la doc.',
+      en: 'You can hand me a project end to end, from testing to documentation.',
     },
   },
   {
-    id: 'mri-scripts',
+    id: 'mri-poe',
     project: 'mri',
-    skills: ['scripting', 'rmm', 'windows'],
+    skills: ['vlan', 'cablage', 'audit'],
     text: {
-      fr: 'Avec SuperOps, j’ai écrit des scripts pour renommer des postes et installer OpenVPN Connect à distance, sans passer sur chaque machine.',
-      en: 'With SuperOps, I wrote scripts to rename computers and install OpenVPN Connect remotely, without touching each machine.',
+      fr: 'Dans les locaux de MRI RUN, j’ai aidé à centraliser l’alimentation PoE des bornes Wi-Fi sur un switch Aruba Instant On. J’ai vérifié qu’il avait assez de puissance (325 W de marge), cartographié les VLANs existants, les ai recréés sur le nouveau switch, puis déplacé les ports un par un sans couper le Wi-Fi.',
+      en: 'At MRI RUN’s office, I helped move the PoE power for the Wi-Fi access points onto a single Aruba Instant On switch. I checked it had enough power budget (325 W spare), mapped the existing VLANs, recreated them on the new switch, then moved ports one by one without cutting Wi-Fi.',
     },
     proof: {
-      fr: 'Quand une tâche se répète, j’essaie de l’automatiser.',
-      en: 'When a task repeats, I try to automate it.',
-    },
-  },
-  {
-    id: 'mri-hyperv',
-    project: 'mri',
-    skills: ['virtu', 'windows'],
-    text: {
-      fr: 'J’ai créé et configuré des machines virtuelles sous Hyper-V, aussi bien des serveurs que des postes clients.',
-      en: 'I created and configured Hyper-V virtual machines, both servers and client workstations.',
-    },
-    proof: {
-      fr: 'Je suis à l’aise pour préparer un environnement virtualisé.',
-      en: 'I am comfortable setting up a virtualized environment.',
-    },
-  },
-  {
-    id: 'mri-rmm',
-    project: 'mri',
-    skills: ['rmm', 'monitoring'],
-    text: {
-      fr: 'J’ai été formé à SuperOps (RMM/PSA) et je m’en servais tous les jours pour surveiller et gérer le parc.',
-      en: 'I was trained on SuperOps (RMM/PSA) and used it every day to monitor and manage the fleet.',
-    },
-    proof: {
-      fr: 'Je connais déjà les outils qu’utilisent les infogérants.',
-      en: 'I already know the tools managed service providers use.',
+      fr: 'Je vérifie avant de brancher, et je migre sans coupure pour les utilisateurs.',
+      en: 'I check before plugging in, and I migrate without downtime for users.',
     },
   },
 
