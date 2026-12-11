@@ -101,3 +101,19 @@
     @apply bg-background text-foreground;
   }
 }
+/* Moteur de compétences : apparition des cartes et des barres */
+@keyframes task-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.task-pop { animation: task-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes skill-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.skill-bar { transform-origin: left; animation: skill-bar-grow 0.7s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .task-pop, .skill-bar { animation: none; }
+}

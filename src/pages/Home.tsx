@@ -1,5 +1,5 @@
 
-import { ArrowRight, Network, Shield, Code } from 'lucide-react';
+import { ArrowRight, Network, Shield, Code, MapPin, GraduationCap, Briefcase, FlaskConical, Mic, Gamepad2, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import heroBg from '@/assets/hero-bg.jpeg';
@@ -32,7 +32,7 @@ const Home = () => {
               </p>
               <div className="flex flex-col md:flex-row gap-4 justify-center lg:justify-start">
                 <Link 
-                  to="/about" 
+                  to="/competences" 
                   className="bg-secondary hover:bg-secondary-dark px-8 py-4 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl"
                 >
                   {t('home.hero.cta1')}
@@ -51,6 +51,50 @@ const Home = () => {
             <div className="animate-fade-in">
               <NetworkDiagram variant="side" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* En 30 secondes */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <h3 className="text-3xl font-bold text-center mb-10 text-gray-800">{t('home.facts.title')}</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              { icon: MapPin, key: 'where' },
+              { icon: GraduationCap, key: 'school' },
+              { icon: Briefcase, key: 'job' },
+              { icon: FlaskConical, key: 'path' },
+              { icon: Mic, key: 'stage' },
+              { icon: Gamepad2, key: 'free' },
+            ].map(({ icon: Icon, key }, i) => (
+              <div
+                key={key}
+                className="flex items-start gap-4 p-5 rounded-xl bg-gray-50 hover:bg-tech-blue-light transition-colors animate-slide-in"
+                style={{ animationDelay: `${i * 0.08}s` }}
+              >
+                <div className="bg-primary text-white p-2 rounded-lg shrink-0">
+                  <Icon size={20} />
+                </div>
+                <p className="text-gray-700 leading-relaxed">{t(`home.facts.${key}`)}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-tech-blue-light to-white p-8 flex flex-col md:flex-row items-center gap-6">
+            <div className="bg-primary text-white p-4 rounded-2xl shrink-0">
+              <Sparkles size={36} />
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <h4 className="text-2xl font-bold text-gray-800 mb-2">{t('home.finder.title')}</h4>
+              <p className="text-gray-600">{t('home.finder.desc')}</p>
+            </div>
+            <Link
+              to="/competences"
+              className="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center shrink-0 shadow-lg"
+            >
+              {t('home.finder.button')} <ArrowRight className="ml-2" size={18} />
+            </Link>
           </div>
         </div>
       </section>

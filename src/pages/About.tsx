@@ -12,7 +12,8 @@ const About = () => {
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
             {t('about.title')}
           </h1>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-8"></div>
+          <p className="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">{t('about.subtitle')}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">

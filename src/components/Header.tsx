@@ -1,6 +1,6 @@
 
 import { Link, useLocation } from 'react-router-dom';
-import { User, Home, FileText, Mail, FolderOpen, Globe, Menu, X } from 'lucide-react';
+import { User, Home, FileText, Mail, FolderOpen, Globe, Menu, X, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
 
@@ -11,6 +11,7 @@ const Header = () => {
 
   const navItems = [
     { path: '/', label: t('nav.home'), icon: Home },
+    { path: '/competences', label: t('nav.skills'), icon: Sparkles },
     { path: '/about', label: t('nav.about'), icon: User },
     { path: '/cv', label: t('nav.cv'), icon: FileText },
     { path: '/projects', label: t('nav.projects'), icon: FolderOpen },
@@ -24,7 +25,7 @@ const Header = () => {
           <Link to="/" className="text-2xl font-bold text-primary hover:text-primary-dark transition-colors">
             Pinguin Alexandre
           </Link>
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden lg:flex items-center space-x-3">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
@@ -51,7 +52,7 @@ const Header = () => {
               <span className="text-sm font-medium">{language === 'fr' ? 'EN' : 'FR'}</span>
             </button>
           </nav>
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <button
               onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')}
               className="flex items-center space-x-1 px-2 py-1 rounded text-gray-600 border border-gray-200"
@@ -65,7 +66,7 @@ const Header = () => {
           </div>
         </div>
         {mobileOpen && (
-          <div className="md:hidden pb-4 space-y-1">
+          <div className="lg:hidden pb-4 space-y-1">
             {navItems.map((item) => {
               const isActive = location.pathname === item.path;
               return (

@@ -12,6 +12,7 @@ import About from "./pages/About";
 import CV from "./pages/CV";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import Competences from "./pages/Competences";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/competences" element={<Competences />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/cv" element={<CV />} />
                 <Route path="/projects" element={<Projects />} />
